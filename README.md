@@ -1,85 +1,82 @@
 # lib.umich.edu
 
-[lib.umich.edu](https://lib.umich.edu/) is a headless [Drupal](https://www.drupal.org/) site, built with [Gatsby](https://www.gatsbyjs.com/) and [React](https://react.dev/) as the front-end.
+[lib.umich.edu](https://lib.umich.edu/) is the University of Michigan Library website. It is built with [Astro](https://astro.build/) and uses [Drupal](https://www.drupal.org/) as its content management system.
 
 ## 🚀 Quick start
 
-1.  **Clone `lib.umich.edu`.**
+1. **Clone the repository.**
+
+   ```shell
+   gh repo clone mlibrary/lib.umich.edu
+   cd lib.umich.edu
+   ```
+
+2. **Install dependencies.**
+
+   Use Node.js LTS and npm, then install the locked dependencies:
+
+   ```shell
+   npm ci
+   ```
+
+3. **Configure the Drupal CMS (optional).**
+
+   The site fetches content from the production CMS by default:
+
+   ```text
+   DRUPAL_URL=https://cms.lib.umich.edu/
+   ```
+
+   To use the staging CMS, set `DRUPAL_URL` to `https://cms.staging.lib.umich.edu/`. On macOS or Linux, you can use the provided script:
+
+   ```shell
+   npm run dev:staging
+   ```
+
+   In PowerShell, set the variable before starting the development server:
+
+   ```powershell
+   $env:DRUPAL_URL = "https://cms.staging.lib.umich.edu/"
+   npm run dev
+   ```
+
+   `DRUPAL_REQUEST_TIMEOUT` optionally sets the timeout for individual Drupal requests in milliseconds; the default is `60000`.
+
+4. **Start developing.**
+
+   ```shell
+   npm run dev
+   ```
+
+   Astro serves the site at `http://localhost:4321/`. The `npm start` script is an alias for `npm run dev`.
+
+## 🛠️ Build and checks
+
+Create a production build in `dist/`:
 
 ```shell
-gh repo clone mlibrary/lib.umich.edu
+npm run build
 ```
 
-2.  **Install dependencies.**
+By default, the build uses the production CMS. To allow crawlers in the generated `robots.txt` for a production deployment, set `ROBOTSTXT_MODE=production`. If it is unset or set to another value, the generated file blocks crawlers.
 
-Navigate into your site’s directory and install dependencies with NPM.
+Preview a completed build locally:
 
 ```shell
-cd lib.umich.edu/
-npm install
+npm run preview
 ```
 
-3.  **Configuration**
-
-```
-ROBOTSTXT_MODE=production
-```
-
-If `ROBOTSTXT_MODE` is set to `production`, this tells the build to generate a `robots.txt` that allows search engines to crawl the site. If this variable is not set (or set to anything other than `production`), the build produces a `robots.txt` that blocks all crawlers.
-
-```
-DRUPAL_URL=https://cms.staging.lib.umich.edu/
-```
-
-The site by default will build and pull data from `https://cms.lib.umich.edu/`, but you can change that with setting `DRUPAL_URL`.
-
-```
-DRUPAL_CONCURRENT_FILE_REQUESTS
-```
-
-You can _optionally_ set `DRUPAL_CONCURRENT_FILE_REQUESTS` to adjust the [`gatsby-source-drupal` `concurrentFileRequests` option](https://www.gatsbyjs.com/plugins/gatsby-source-drupal/#concurrent-file-requests) (defaults to `20`) to change how many simultaneous file requests are made to the server/service. This benefits build speed, however too many concurrent file request could cause memory exhaustion depending on the machines memory size so change with caution.
-
-For example, run:
-
-```
-DRUPAL_CONCURRENT_FILE_REQUESTS=60 npm start
-```
-
-or
-
-```
-DRUPAL_CONCURRENT_FILE_REQUESTS=5 npm start
-```
-
-And see what works best for your network connection, memory, and general situation.
-
-4.  **Start developing.**
-
-Start it up.
+Run the Astro type and content checks, or lint the JavaScript files:
 
 ```shell
-npm start
+npm run check
+npm run lint
 ```
-
-If you wish to pull data from the staging CMS rather than the production CMS, then use this command:
-
-```shell
-npm run develop:staging
-```
-
-If you wish to create a production build, then use this command:
-
-```shell
-npm run start:production
-```
-
-⏳ **Hang tight!** Building the site can take an average of **20 minutes**.
 
 ## ❔ Help and troubleshooting
 
-Sometimes when changing git branches for example you might need to run Gatsby clean.
+If you change branches and encounter stale content, restart the development server. To regenerate Astro's generated types, run:
 
-```
-npm run clean
-npm start
+```shell
+npx astro sync
 ```

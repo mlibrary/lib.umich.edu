@@ -1,7 +1,5 @@
-import { fixupConfigRules } from '@eslint/compat';
 import globals from 'globals';
 import pluginJs from '@eslint/js';
-import pluginReactConfig from 'eslint-plugin-react/configs/recommended.js';
 import stylistic from '@stylistic/eslint-plugin';
 
 export default [
@@ -28,7 +26,6 @@ export default [
       '@stylistic': stylistic
     }
   },
-  ...fixupConfigRules(pluginReactConfig),
   stylistic.configs.recommended,
   {
     rules: {
@@ -51,7 +48,6 @@ export default [
       'no-magic-numbers': 'off',
       'no-ternary': 'off',
       'one-var': ['error', { initialized: 'never' }],
-      'react/no-unknown-property': ['error', { ignore: ['css'] }],
       'sort-imports': ['error', { ignoreCase: true }]
     }
   },
