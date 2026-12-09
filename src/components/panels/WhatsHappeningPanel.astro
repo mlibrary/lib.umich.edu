@@ -108,13 +108,11 @@ try {
     const container = document.getElementById('whp-events-container');
     const noEvents = document.getElementById('whp-no-events');
 
-    if (!pool || !container) return;
+    if (!pool || !container || container.childElementCount > 0) return;
 
     const allPooled = Array.from(
       pool.querySelectorAll<HTMLElement>('.whp-pooled-event')
     );
-
-    if (allPooled.length === 0) return;
 
     const now = new Date(
       new Date().toLocaleString('en', { timeZone: 'America/New_York' })
