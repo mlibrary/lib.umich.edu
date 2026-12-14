@@ -18,18 +18,18 @@ const drupalNid = node?.attributes?.drupal_internal__nid || null;
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C4BRY2931P"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-C4BRY2931P");
+    <script is:inline>
+      window.umConsentManager = {
+        privacyUrl: "/about-us/policies/library-privacy-statement",
+        googleAnalyticsID: "G-C4BRY2931P",
+        mode: "dev"
+      };
     </script>
+    <script
+      is:inline
+      async
+      src="https://umich.edu/apis/umconsentmanager/consentmanager.js"
+    ></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/png" href={favicon.src} />
