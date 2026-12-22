@@ -20,6 +20,7 @@ interface Props {
 }
 
 const { data } = Astro.props;
+const title = data.field_title;
 
 const cards = (data.relationships.field_cards || []).map((card: any) => {
   const buildingSlug = getBuildingSlug({ node: card });
@@ -43,13 +44,16 @@ const cards = (data.relationships.field_cards || []).map((card: any) => {
 ---
 
 <div class="destination-panel">
+  {title && (
+    <Heading size="M" level={2} class="destination-panel-heading">{title}</Heading>
+  )}
   {cards.map((card: any) => (
     <section class="destination-card">
       {card.imgSrc && (
         <CardImage imgSrc={card.imgSrc} imgAlt={card.imgAlt} />
       )}
       <div class="destination-card-content">
-        <Heading size="S" level={2}>
+        <Heading size="S" level={title ? 3 : 2}>
           {card.title}
           {card.subtitle && (
             <span class="destination-card-subtitle">{card.subtitle}</span>
@@ -77,6 +81,11 @@ const cards = (data.relationships.field_cards || []).map((card: any) => {
 <style>
   .destination-panel {
     margin-top: var(--spacing-xl, 2rem);
+  }
+
+  .destination-panel-heading {
+    line-height: 1.25;
+    margin-bottom: 2rem;
   }
 
   .destination-card {
